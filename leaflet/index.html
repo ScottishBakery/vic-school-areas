@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Regions Map — editable values</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <h2>Regions — assign values</h2>
+    <div id="controls">
+      <button id="export">Export values</button>
+      <button id="importBtn">Import values</button>
+      <input id="importFile" type="file" accept="application/json" style="display:none" />
+    </div>
+    <div id="regionList"></div>
+  </div>
+
+  <div class="maps">
+    <div class="view-controls">
+      <select id="viewSelect" class="view-select">
+        <option value="regional">Regional View</option>
+        <option value="metro">Metro View</option>
+        <option value="combined">Combined View</option>
+      </select>
+      <label class="label-toggle">
+        <input type="checkbox" id="labelToggle" checked>
+        Show Labels
+      </label>
+    </div>
+    <div id="map" class="map-view active"></div>
+    <div id="metro-map" class="map-view">
+      <h3>Melbourne Metropolitan Regions</h3>
+    </div>
+    <div id="combined-map" class="map-view">
+      <h3>All Regions</h3>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mapbox/togeojson@0.16.0/togeojson.min.js"></script>
+  <script>
+    // Wait for libraries to load
+    window.addEventListener('load', function() {
+      if (typeof toGeoJSON === 'undefined') {
+        console.error('toGeoJSON library not loaded');
+        alert('Error: Required mapping library failed to load. Please refresh the page.');
+        return;
+      }
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
